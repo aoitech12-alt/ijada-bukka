@@ -25,6 +25,16 @@ test('the 11th login attempt in 15 minutes is blocked', async () => {
   expect(res.body.error).toMatch(/Too many login attempts/);
 });
 
+test('one account gets 20 login attempts an hour, whatever the address', async () => {
+  // A different visitor address each time, as a proxy would pass it on.
+  const attempt = (i) => api().post('/api/auth/login')
+    .set('X-Forwarded-For', `198.51.100.${i}`)
+    .send({ email: 'Titi@Example.com', password: 'guess' });
+  for (let i = 1; i <= 20; i++) await attempt(i).expect(401);
+  const res = await attempt(21).expect(429);
+  expect(res.body.error).toMatch(/for this account/);
+}, 30_000); // 21 slow password checks (bcrypt is slow on purpose)
+
 test('a server error shows the visitor nothing internal', async () => {
   // Make the database fail with a message full of secrets.
   vi.spyOn(pool, 'query').mockRejectedValueOnce(new Error('connect failed: postgres://admin:S3cret@db:5432'));

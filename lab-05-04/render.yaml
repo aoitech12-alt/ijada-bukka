@@ -5,6 +5,7 @@ services:
     name: bukka-api
     runtime: node
     plan: free
+    region: frankfurt   # put it next to your Neon database (closest to Nigeria)
     rootDir: api
     buildCommand: npm ci
     # Bring the database up to date, then start the server.

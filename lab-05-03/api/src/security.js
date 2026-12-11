@@ -14,6 +14,17 @@ export const loginLimiter = rateLimit({
   message: { error: 'Too many login attempts. Try again in 15 minutes.' },
 });
 
+// A second limit per email: someone guessing one owner's password from many
+// addresses (or from behind a shared address) still gets only 20 tries an hour.
+export const loginPerEmailLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 20,
+  keyGenerator: (req) => `email:${String(req.body?.email ?? '').trim().toLowerCase()}`,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many login attempts for this account. Try again in an hour.' },
+});
+
 // Stop one address flooding the kitchen with orders.
 export const orderLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,

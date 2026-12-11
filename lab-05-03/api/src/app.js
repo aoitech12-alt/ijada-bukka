@@ -6,13 +6,16 @@ import { authRouter } from './routes/auth.js';
 import { adminRouter } from './routes/admin.js';
 import { imagesRouter } from './routes/images.js';
 import { paymentsRouter, paystackWebhook } from './routes/payments.js';
-import { securityHeaders, loginLimiter, orderLimiter, sameOriginOnly } from './security.js';
+import { securityHeaders, loginLimiter, loginPerEmailLimiter, orderLimiter, sameOriginOnly } from './security.js';
 
 export const app = express();
 
-// On Render (and most hosts) a proxy sits in front of the app. This makes
-// req.ip the visitor's real address, which the rate limits need.
-app.set('trust proxy', 1);
+// On Render, three proxies sit in front of the app (Cloudflare, Render's load
+// balancer, and one on the machine). Each adds an address to the
+// X-Forwarded-For header. Trusting exactly 3 hops makes req.ip the visitor's
+// real address, which the rate limits need. Trust too few and every visitor
+// shares one proxy address; trust too many and visitors can fake their own.
+app.set('trust proxy', 3);
 
 app.use(securityHeaders);
 
@@ -27,7 +30,7 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
 
-app.use('/api/auth/login', loginLimiter);
+app.use('/api/auth/login', loginLimiter, loginPerEmailLimiter);
 app.post('/api/orders', orderLimiter);
 app.use('/api', imagesRouter);   // before /api/menu so /api/menu/:id/image is found
 app.use('/api/menu', menuRouter);
