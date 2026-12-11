@@ -1,0 +1,63 @@
+# Runs the tests on every push and pull request. If they fail, the pull
+# request shows a red ✗ and nobody should merge it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read   # this workflow only needs to read the code
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      # A throwaway PostgreSQL just for this run.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bukka_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - name: Write .env.test
+        run: |
+          cat > .env.test <<'ENV'
+          DATABASE_URL=postgresql://postgres:postgres@localhost:5432/bukka_test
+          OWNER_SIGNUP_CODE=ci-signup-code
+          APP_URL=http://localhost:5173
+          PAYSTACK_SECRET_KEY=sk_test_only_for_automated_tests
+          ENV
+      - run: npm test
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx oxlint
+      - run: npm test
+      - run: npm run build

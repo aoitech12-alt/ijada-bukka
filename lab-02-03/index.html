@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mama Titi's Bukka · Menu</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="Home-cooked Nigerian food in Yaba, Lagos. Order jollof, amala, pounded yam and more for pickup or delivery.">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to the menu</a>
+
+  <header>
+    <h1>Mama Titi's Bukka</h1>
+    <p>Home-cooked Nigerian food in Yaba, Lagos. Open Monday to Saturday, 10 am to 9 pm.</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Menu</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <h2>Menu</h2>
+        <p id="menu-status" class="menu-status" role="status"></p>
+
+        <section aria-labelledby="mains">
+          <h3 id="mains">Main dishes</h3>
+          <ul class="menu" id="menu-mains"></ul>
+        </section>
+
+        <section aria-labelledby="sides">
+          <h3 id="sides">Sides and small chops</h3>
+          <ul class="menu" id="menu-sides"></ul>
+        </section>
+
+        <section aria-labelledby="drinks">
+          <h3 id="drinks">Drinks</h3>
+          <ul class="menu" id="menu-drinks"></ul>
+        </section>
+      </div>
+
+      <aside class="cart" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your order</h2>
+        <p id="cart-empty">Nothing here yet. Tap "Add" on a dish.</p>
+        <ul id="cart-lines" class="cart-lines"></ul>
+        <p class="cart-total">Subtotal: <strong id="cart-subtotal">₦0</strong></p>
+        <a href="order.html" class="button" id="checkout-link">Checkout</a>
+        <!-- Screen readers announce changes to this element -->
+        <p id="cart-status" class="visually-hidden" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <address>
+      12 Herbert Macaulay Way, Yaba, Lagos ·
+      <a href="tel:+2348000000000">0800&nbsp;000&nbsp;0000</a>
+    </address>
+    <p><small>© 2026 Mama Titi's Bukka. A practice project from the Ijada Full-Stack Web Development course.</small></p>
+  </footer>
+  <script type="module" src="js/menu-page.js"></script>
+</body>
+</html>

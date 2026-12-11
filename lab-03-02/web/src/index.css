@@ -1,0 +1,192 @@
+/* Mama Titi's Bukka: mobile first. Base styles fit a 360 px phone;
+   the media queries at the bottom add columns on wider screens. */
+
+:root {
+  --brand: #b23a12;        /* pepper red */
+  --brand-dark: #7f2709;
+  --cream: #fff8ec;
+  --ink: #2b1d14;
+  --muted: #6b5b4e;
+  --line: #ead9c2;
+  --radius: 12px;
+  --space: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* Accessibility helpers */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: var(--space);
+  top: var(--space);
+  background: #fff;
+  padding: .5rem 1rem;
+  z-index: 10;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* Header */
+header {
+  background: var(--brand);
+  color: #fff;
+  padding: var(--space);
+}
+header h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+header p { margin: 0 0 .75rem; }
+nav ul {
+  display: flex;
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .5);
+}
+nav a[aria-current="page"] { background: #fff; color: var(--brand-dark); }
+
+main { padding: var(--space); max-width: 1100px; margin: 0 auto; }
+
+/* Menu: one column on phones, a grid on wider screens */
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  gap: var(--space);
+}
+.dish {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dish img { border-radius: calc(var(--radius) - 4px); margin-bottom: .75rem; }
+.dish h4 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.dish p { margin: 0 0 .5rem; color: var(--muted); }
+.dish .price {
+  margin-top: auto;          /* pushes the price to the bottom of the card */
+  font-weight: 700;
+  color: var(--brand-dark);
+  font-size: 1.1rem;
+}
+
+/* Forms */
+form { display: grid; gap: var(--space); max-width: 560px; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); display: grid; gap: .5rem; }
+legend { font-weight: 700; padding: 0 .25rem; }
+label { font-weight: 600; }
+input[type="text"], input[type="tel"], textarea {
+  font: inherit;
+  padding: .7rem;
+  border: 1px solid #c9b79c;
+  border-radius: 8px;
+  width: 100%;
+}
+input[type="radio"] { width: 1.2rem; height: 1.2rem; accent-color: var(--brand); }
+.hint { margin: 0; color: var(--muted); font-size: .9rem; }
+button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: .8rem 1.5rem;
+  cursor: pointer;
+  min-height: 48px;          /* big enough to tap */
+}
+button:hover { background: var(--brand-dark); }
+
+footer { padding: var(--space); color: var(--muted); border-top: 1px solid var(--line); text-align: center; }
+footer address { font-style: normal; }
+
+/* Tablets: two columns */
+@media (min-width: 600px) {
+  .menu { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Laptops: three columns, bigger header */
+@media (min-width: 960px) {
+  .menu { grid-template-columns: repeat(3, 1fr); }
+  header { padding: 2rem; }
+  header h1 { font-size: 2.2rem; }
+}
+
+/* ── Lab 2.2: cart panel and order summary ─────────────────────────────── */
+.layout { display: grid; gap: 1.5rem; }
+.dish button { margin-top: .75rem; align-self: flex-start; }
+.cart, .summary {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space);
+  align-self: start;
+}
+.cart h2, .summary h3 { margin-top: 0; }
+.cart-lines { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; }
+.cart-lines li { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.line-name { flex: 1 1 8rem; }
+.line-price { font-weight: 700; }
+.qty { display: inline-flex; align-items: center; gap: .4rem; }
+.qty button { min-height: 36px; min-width: 36px; padding: 0; border-radius: 50%; }
+.cart-total { font-size: 1.1rem; }
+.button {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: .8rem 1.5rem;
+}
+.button[hidden] { display: none; }
+.totals { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; margin: 0; }
+.totals dd { margin: 0; text-align: right; font-weight: 700; }
+.errors { color: #a1150c; font-weight: 600; margin: 0; }
+.errors:empty { display: none; }
+.confirmation { background: #eaf6ec; border-radius: var(--radius); padding: var(--space); }
+
+@media (min-width: 960px) {
+  .layout { grid-template-columns: 1fr 320px; }
+  .cart { position: sticky; top: 1rem; }
+  .layout .menu { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1200px) {
+  .layout .menu { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Lab 2.3: loading and errors ───────────────────────────────────────── */
+.menu-status { padding: 1rem; background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); }
+.menu-status button { margin-left: .5rem; }
+button:disabled { background: #cfc4b6; color: #5c5046; cursor: not-allowed; }
+
+/* ── Lab 3.2 ───────────────────────────────────────────────────────────── */
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+button.secondary { background: #fff; color: var(--brand-dark); border: 2px solid var(--brand); }
+button.secondary:hover { background: var(--cream); }
+[aria-invalid="true"] { border-color: #a1150c !important; }
+.summary { margin-bottom: 1.5rem; max-width: 560px; }

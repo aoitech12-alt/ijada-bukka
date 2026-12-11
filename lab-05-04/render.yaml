@@ -1,0 +1,25 @@
+# Render "Blueprint": describes the API service so Render can create it.
+# Render dashboard → New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: bukka-api
+    runtime: node
+    plan: free
+    rootDir: api
+    buildCommand: npm ci
+    # Bring the database up to date, then start the server.
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false        # you paste the Neon connection string in the dashboard
+      - key: OWNER_SIGNUP_CODE
+        generateValue: true
+      - key: APP_URL
+        sync: false        # your Vercel address, e.g. https://bukka-yourname.vercel.app
+      - key: PAYSTACK_SECRET_KEY
+        sync: false        # your Paystack TEST secret key

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Pounded yam">
+  <rect width="400" height="300" fill="#FFF4E0"/>
+  <ellipse cx="200" cy="160" rx="150" ry="110" fill="#ffffff" stroke="#E0D6C2" stroke-width="6"/>
+  <ellipse cx="200" cy="160" rx="110" ry="78" fill="#FAF7F0"/>
+  <ellipse cx="175" cy="155" rx="70" ry="48" fill="#F4EBD0"/>
+  <ellipse cx="255" cy="170" rx="38" ry="28" fill="#E1A730"/>
+  <circle cx="150" cy="140" r="6" fill="#ffffff" opacity=".5"/>
+  <circle cx="190" cy="132" r="5" fill="#ffffff" opacity=".4"/>
+</svg>
