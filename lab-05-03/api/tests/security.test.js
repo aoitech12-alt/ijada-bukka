@@ -23,7 +23,7 @@ test('the 11th login attempt in 15 minutes is blocked', async () => {
   }
   const res = await api().post('/api/auth/login').send({ email: 'x@example.com', password: 'guess' }).expect(429);
   expect(res.body.error).toMatch(/Too many login attempts/);
-});
+}, 30_000); // 11 slow password checks
 
 test('one account gets 20 login attempts an hour, whatever the address', async () => {
   // A different visitor address each time, as a proxy would pass it on.
